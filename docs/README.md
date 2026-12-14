@@ -5,8 +5,9 @@ It links to the IEEE version of record and the public replication repository.
 It does not contain another manuscript PDF, a raw-data download, or a backend.
 
 The author line retains both ORCID profiles and includes a link to
-[Silviu Burz's personal website](https://silviuburz.com/). The project's canonical
-address remains on GitHub Pages.
+[Silviu Burz's personal website](https://silviuburz.com/), and the footer links
+to [Silviu Burz's research overview](https://silviuburz.com/research/). The
+project's canonical address remains on GitHub Pages.
 
 **Website:** [silviuburz.github.io/prediction-market-coherence](https://silviuburz.github.io/prediction-market-coherence/)
 

@@ -190,6 +190,7 @@ class PaperSiteTests(unittest.TestCase):
         self.assertEqual(size, (int(self.page.meta["og:image:width"][0]),
                                 int(self.page.meta["og:image:height"][0])))
         self.assertIn("https://silviuburz.com/", self.page.links)
+        self.assertIn("https://silviuburz.com/research/", self.page.links)
 
 
 if __name__ == "__main__":
