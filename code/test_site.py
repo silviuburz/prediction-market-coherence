@@ -94,6 +94,12 @@ class PaperSiteTests(unittest.TestCase):
                          ["Burz, Silviu", "Chiru, Costin-Gabriel"])
         self.assertIn("https://doi.org/" + doi, self.page.links)
 
+    def test_raw_capture_doi_matches_citation_file(self):
+        cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        doi = re.search(r'(?m)^  - type: doi\n    value: "([^"]+)"$', cff)[1]
+        self.assertIn("https://doi.org/" + doi, self.page.links)
+        self.assertIn("https://doi.org/" + doi, (ROOT / "README.md").read_text(encoding="utf-8"))
+
     def test_visible_results_match_the_supplied_artifacts(self):
         data = ROOT / "figures" / "data"
         corrected = json.loads((data / "corrected_specification.json").read_text())

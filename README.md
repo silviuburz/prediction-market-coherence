@@ -1,5 +1,12 @@
 # Prediction-market coherence
 
+[![Article DOI](https://img.shields.io/badge/IEEE%20Access-10.1109%2FACCESS.2026.3746471-00629b)](https://doi.org/10.1109/ACCESS.2026.3746471)
+[![Raw data DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25334583.svg)](https://doi.org/10.5281/zenodo.25334583)
+[![Project page](https://img.shields.io/badge/project%20page-silviuburz.github.io-2ea44f)](https://silviuburz.github.io/prediction-market-coherence/)
+[![Code license: MIT](https://img.shields.io/badge/code-MIT-yellow)](LICENSE-code)
+[![Derived data license: CC BY 4.0](https://img.shields.io/badge/derived%20data-CC%20BY%204.0-lightgrey)](LICENSE-data)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab?logo=python&logoColor=white)](requirements.txt)
+
 Code and replication materials for **A Payoff-Compiled Audit of Dynamic
 Coherence in Linked Prediction-Market Order Books**, by **Silviu Burz** and
 **Costin-Gabriel Chiru**, IEEE Access, 2026.
@@ -8,12 +15,17 @@ Coherence in Linked Prediction-Market Order Books**, by **Silviu Burz** and
 
 **Read the paper:** [10.1109/ACCESS.2026.3746471](https://doi.org/10.1109/ACCESS.2026.3746471)
 
+**Raw data:** [10.5281/zenodo.25334583](https://doi.org/10.5281/zenodo.25334583) (files available on request)
+
 Citation details are in [CITATION.cff](./CITATION.cff).
 
 The supplied analysis results let readers recompute the reported numbers and
-redraw the figures offline. The **23.70 GB raw Polymarket/ESPN corpus is not
-included**. The step from raw observations to these result files cannot be
-repeated from this repository.
+redraw the figures offline. The **23.70 GB raw capture is not in this
+repository**. It is archived on Zenodo at
+[10.5281/zenodo.25334583](https://doi.org/10.5281/zenodo.25334583), and its
+files are available on request. The code that built the result files from the
+raw capture is in [code](./code/). It was written for the analysis machine and
+is not a ready-to-run workflow (see [Data and records](#data-and-records)).
 
 ## Setup and checks
 
