@@ -9,6 +9,10 @@ authors:
     given-names: Costin-Gabriel
 repository-code: "https://github.com/silviuburz/prediction-market-coherence"
 url: "https://github.com/silviuburz/prediction-market-coherence"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25334583"
+    description: "Raw capture of the World Cup 2026 markets on Zenodo; files available on request"
 preferred-citation:
   type: article
   title: "A Payoff-Compiled Audit of Dynamic Coherence in Linked Prediction-Market Order Books"
@@ -18,6 +22,9 @@ preferred-citation:
     - family-names: Chiru
       given-names: Costin-Gabriel
   journal: IEEE Access
+  volume: 14
   year: 2026
+  start: "164407"
+  end: "164423"
   doi: "10.1109/ACCESS.2026.3746471"
   url: "https://doi.org/10.1109/ACCESS.2026.3746471"
