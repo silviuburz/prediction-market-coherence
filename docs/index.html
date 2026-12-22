@@ -27,8 +27,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="Prediction-market coherence research preview with the payoff-compiled measurement instrument.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5474244">
-  <script src="site.js?v=acc2339" defer></script>
+  <link rel="stylesheet" href="styles.css?v=643069c">
+  <script src="site.js?v=0625bcb" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -127,13 +127,122 @@
               means the ranges must widen further before they can agree.</p>
           </aside>
         </div>
+
+        <details class="demo" id="demo" hidden>
+          <summary><span class="eyebrow">Try it</span> Can these prices agree?</summary>
+          <div class="demo-body">
+            <div class="example-line">
+              <select id="example" aria-label="Worked example">
+                <option value="match">Match result</option>
+                <option value="overlap">Overlapping bets</option>
+              </select>
+              <button class="button button-small" id="reset-quotes" type="button">Reset quotes</button>
+            </div>
+            <p id="payoff-rule"></p>
+            <div class="demo-grid">
+              <div>
+                <div id="quotes"></div>
+                <template id="quote-row">
+                  <div class="quote">
+                    <div class="market">
+                      <label><input type="checkbox" checked><span></span></label>
+                      <small hidden></small>
+                    </div>
+                    <label class="bound">
+                      <span>Bid <strong></strong></span>
+                      <input type="range" min="0" max="100" step="1">
+                    </label>
+                    <label class="bound">
+                      <span>Ask <strong></strong></span>
+                      <input type="range" min="0" max="100" step="1">
+                    </label>
+                  </div>
+                </template>
+                <button class="button button-primary" type="button" id="adjust">Find minimum adjustment</button>
+              </div>
+              <div class="result-context" role="status" aria-atomic="true">
+                <p id="fit"></p>
+                <p id="reason"></p>
+                <div id="ranges">
+                  <div class="price-range">
+                    <p><span id="total-label">Selected prices</span><strong></strong></p>
+                    <div class="track" aria-hidden="true"><span></span></div>
+                  </div>
+                  <div class="price-range">
+                    <p>Required total<strong></strong></p>
+                    <div class="track" aria-hidden="true"><span></span></div>
+                  </div>
+                </div>
+                <div id="split" hidden>
+                  <p>One possible split of 100%</p>
+                  <div class="probabilities">
+                    <span>Home win<strong></strong></span>
+                    <span>Draw<strong></strong></span>
+                    <span>Away win<strong></strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="demo-scope">Uncheck a market to ignore its quote. If a bid and ask would cross,
+              the other price follows. These examples come from Figure 1. Prices round to 0.01&cent;.</p>
+            <details class="experiment">
+              <summary>Which markets revealed the disagreement in the World Cup data?</summary>
+              <p>Compare the same 125 goals in 51 matches under the original payoff rules.
+                These estimates come from the study and do not change when you edit the example.</p>
+              <div class="study-check">
+                <label>Contracts in the test
+                  <select id="contract-group">
+                    <option value="exact-score">Exact scores only</option>
+                    <option value="no-exact-score">All except exact scores</option>
+                    <option value="full" selected>All linked contracts</option>
+                  </select>
+                </label>
+                <div role="status" aria-atomic="true">
+                  <p>Mean change after a goal: <strong id="group-effect"></strong> per bound</p>
+                  <p class="interval" id="group-interval"></p>
+                </div>
+              </div>
+            </details>
+          </div>
+          <script type="application/json" id="market-data">
+            {
+              "examples": {
+                "match": [["Home win",55,57],["Draw",26,28],["Away win",23,25]],
+                "overlap": [["Home or draw",30,40],["Draw or away",35,45]]
+              },
+              "groups": {
+                "exact-score": [-0.000186,-0.002846,0.002486],
+                "no-exact-score": [0.078628,0.039740,0.120615],
+                "full": [0.436139,0.319929,0.556598]
+              }
+            }
+          </script>
+        </details>
       </section>
 
       <section class="section methods" id="methods" aria-labelledby="methods-title">
         <div class="section-heading">
-          <p class="eyebrow">Methods</p>
+          <p class="eyebrow">Methods &amp; interpretation</p>
           <h2 id="methods-title">Testing a match as one market</h2>
         </div>
+        <details>
+          <summary>Can the coherence radius tell me when to trade?</summary>
+          <p>Not on its own. The radius measures how far the prices are from agreement.
+            It does not tell you which price will move next or in which direction.</p>
+          <p>Take the bids in Figure 1(c). Suppose you can buy a home win at 57&cent;.
+            If the bids for a draw and an away win each fall by 2&cent;, the three bids
+            now total $1. The gap has closed, but the home-win bid is still 55&cent;.
+            Selling at that bid would mean a loss of 2&cent; per share before fees.
+            The study did not test whether either trade could go through.</p>
+        </details>
+        <details>
+          <summary>Can the test help identify linked markets?</summary>
+          <p>The link comes from the payout rules. A 2&ndash;1 score at the end of regulation
+            implies a home win. A 2&ndash;1 score at half-time does not.</p>
+          <p>When both markets use the regulation score, the bid for 2&ndash;1 cannot exceed
+            the ask for a home win if the prices agree. The test checks that relationship
+            alongside the others. It does not discover links from prices alone.</p>
+        </details>
         <details>
           <summary>How is the coherence radius calculated?</summary>
           <p>Each contract specifies which scores pay out. A linear program searches for one
@@ -146,9 +255,10 @@
           <p>The authors set the rules on 49 matches and reserved a holdout, meaning 55 matches
             kept apart for evaluation. A goal counted as isolated if no other goal occurred
             within five minutes on either side.</p>
-          <p>The test compared the mean radius 60 to 6 seconds before each goal with the mean
-            6 to 30 seconds after it. The authors averaged the changes within each match,
-            then gave every contributing match equal weight.</p>
+          <p>The authors specified two periods: 60 to 6 seconds before each goal and
+            6 to 30 seconds after it. On the five-second grid, the calculation also included
+            the point five seconds before the goal. The authors averaged the changes in
+            mean radius within each match, then gave every contributing match equal weight.</p>
         </details>
         <details>
           <summary>Why did the estimate change?</summary>
@@ -241,7 +351,7 @@
     </main>
 
     <footer class="site-footer">
-      <p><a href="https://silviuburz.com/research/">More research by Silviu Burz</a></p>
+      <p><a href="https://silviuburz.com/research/">Research overview</a></p>
       <p>Paper: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
         Code and data terms: <a href="https://github.com/silviuburz/prediction-market-coherence#licenses">repository licenses</a>.</p>
     </footer>

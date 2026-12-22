@@ -9,12 +9,51 @@ The repository supplies the results needed to check the numbers.
 
 Keep the publication details, ORCID links and affiliation above the opening
 question. Use **Read the paper**, **Code & replication** and **Cite this work**
-once each. Link Silviu's website beside his name and the research overview
-in the footer. Keep this page's own canonical URL.
+once each. Place the website link beside the first author's name. Label
+the footer link **Research overview**. Keep this page's own canonical URL.
+
+Describe what the study tested and what the software did. Keep author
+names in the byline, citations and metadata rather than repeating them
+in the methods and findings.
 
 Lead with the worked example. Keep the finding links `#coherence-radius`
-and `#post-goal-effect` stable. Put method questions after the findings and
-before the verbatim abstract. Follow it with materials, citation and licenses.
+and `#post-goal-effect` stable. Start `#methods` with the trading and market
+link questions, then explain the calculation. Keep the verbatim abstract
+after the questions, followed by materials, citation and licenses.
+
+## Market challenge
+
+Open `#demo` to edit the [two worked examples from Figure 1](../figures/fig1_instrument.py).
+The quotes illustrate the method. They are not observations from a match.
+Uncheck a market to remove its price limits without changing the payouts.
+The bars compare the total of the selected prices with the allowed total.
+When the ranges overlap, the page shows one possible split of the probability
+among a home win, a draw and an away win. It is not a forecast.
+
+- In panel (c), exactly one contract pays. Any pair of quotes fits, but
+  the three bids add up to 104 cents. **Find minimum adjustment** widens
+  every range by 4/3 cents on each side. A bid cannot fall below zero.
+- In panel (b), both contracts pay on a draw. The asks total 85 cents and
+  must reach at least 100 cents. Each side needs 7.50 cents of room.
+
+Drag either price or use the arrow keys to move it one cent at a time.
+**Find minimum adjustment** moves the active sliders to the widened prices
+and shows the original range beside each market. **Show original ranges**
+restores the reader's edits. **Reset quotes** restores the Figure 1 example.
+Editing a slider during the preview returns to whole cents and restores
+the other quotes before applying the edit.
+
+The limits are 0 and 100 cents. Raising a bid above the ask moves the ask
+up with it. Lowering an ask below the bid moves the bid down with it.
+The prices within a market stay in order. Prices across markets can still
+disagree, even when each quote on its own makes sense.
+The page computes these two cases directly. The study uses a linear program
+for the full set of contracts.
+
+The World Cup comparison uses [the original contract tests](../figures/data/subsystem_availability_holdout.json)
+on the same 125 isolated goals in 51 matches. The `market-data` block in
+the page stores each mean change and its 95% interval in cents per bound.
+The comparison does not use the corrected headline estimate or edited quotes.
 
 ## Local preview
 
@@ -42,7 +81,7 @@ first seven characters of the file's SHA-256 checksum.
 
 - [index.html](./index.html): title, authors, abstract, results and resource links.
 - [styles.css](./styles.css): desktop, mobile and print layout.
-- [site.js](./site.js): panel selection and BibTeX copying. No remote scripts.
+- [site.js](./site.js): market challenge, panel selection and BibTeX copying. No remote scripts.
 - [assets/instrument.svg](./assets/instrument.svg): the authors' Figure 1,
   exported from the original vector PDF with text converted to paths.
 - [citation.bib](./citation.bib): the associated article citation.
@@ -61,7 +100,10 @@ python code\test_site.py
 ```
 
 The tests compare the page with the supplied results and citation files,
-then check the links. Update the affected entries in
+then check the links. To include the interaction test, use Python with
+Playwright and set `$env:SITE_BROWSER = "msedge"` before running the command
+on a machine with Edge. It checks linked prices, extreme values, overlapping
+contracts and market switches. Update the affected entries in
 [SOURCE_FILES.sha256](../SOURCE_FILES.sha256) after edits.
 
 ## GitHub Pages
