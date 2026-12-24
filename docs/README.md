@@ -12,6 +12,9 @@ question. Use **Read the paper**, **Code & replication** and **Cite this work**
 once each. Place the website link beside the first author's name. Label
 the footer link **Research overview**. Keep this page's own canonical URL.
 
+Place **Supplementary material** below the three actions. Show the page
+count and link straight to the PDF so readers can skip the ZIP download.
+
 Describe what the study tested and what the software did. Keep author
 names in the byline, citations and metadata rather than repeating them
 in the methods and findings.
@@ -85,6 +88,10 @@ first seven characters of the file's SHA-256 checksum.
 - [assets/instrument.svg](./assets/instrument.svg): the authors' Figure 1,
   exported from the original vector PDF with text converted to paths.
 - [citation.bib](./citation.bib): the associated article citation.
+- [supplement.pdf](./supplement.pdf): the original four-page PDF from the
+  [IEEE Access article](https://doi.org/10.1109/ACCESS.2026.3746471) media
+  archive. The PDF header still has placeholders for the date and DOI.
+  Use the article record for those details.
 
 The [Crossref record](https://api.crossref.org/works/10.1109/ACCESS.2026.3746471)
 lists *IEEE Access* 14 (2026), pp. 164407–164423. Keep the page metadata,

@@ -256,6 +256,12 @@ class PaperSiteTests(unittest.TestCase):
             else:
                 self.assertIn(parsed.fragment, self.page.ids, link)
 
+    def test_supplement_links_directly_to_a_local_pdf(self):
+        self.assertIn("supplement.pdf", self.page.links)
+        pdf = (SITE / "supplement.pdf").read_bytes()
+        self.assertTrue(pdf.startswith(b"%PDF-"))
+        self.assertTrue(pdf.rstrip().endswith(b"%%EOF"))
+
     def test_bibtex_download_and_display_are_identical(self):
         citation = (SITE / "citation.bib").read_text(encoding="utf-8").strip()
         self.assertEqual(self.page.values["bibtex"].strip(), citation)

@@ -15,6 +15,9 @@ Silviu Burz and Costin-Gabriel Chiru, *A Payoff-Compiled Audit of Dynamic
 Coherence in Linked Prediction-Market Order Books*, IEEE Access 14 (2026),
 pp. 164407–164423. See [CITATION.cff](./CITATION.cff) for the full citation.
 
+The [four-page supplement](./docs/supplement.pdf) explains how the study
+matched contracts to games and tested how settlement rules affect the results.
+
 Use the supplied results to check the reported numbers and redraw the
 figures offline. The 23.70 GB raw capture is available on request through
 the Zenodo record above. The original collection and analysis scripts depend
